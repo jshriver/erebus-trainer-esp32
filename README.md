@@ -83,18 +83,18 @@ All hyper-parameters are compile-time constants in the `CONFIG` block at the top
 | `OUTPUT_BUCKETS` | 8 | Material-count output buckets |
 | `QA` | 255 | Feature transformer quantisation scale (saved as i16) |
 | `QB` | 64 | Dense layer quantisation scale (saved as i8) |
-| `TOTAL_PASSES` | 1.0 | Full passes over the corpus |
+| `TOTAL_PASSES` | 0.3841 | Fraction of the filtered corpus to train on (469 superbatches = the first 18 files of `train-order.txt`) |
 | `BATCH_SIZE` | 16,384 | Positions per batch |
 | `BATCHES_PER_SUPERBATCH` | 6,104 | Batches per superbatch (~100M positions) |
 | `SAVE_RATE` | 2 | Checkpoint every N superbatches (and always at the end of a session) |
 | `LR_START` / `LR_FINAL` | 1e-3 / 2.5e-6 | Cosine LR schedule bounds |
 | `WDL_START` / `WDL_END` | 0.2 / 0.6 | Linear WDL blend across the full plan |
-| `FILTER_KEEP_FRAC` | 0.215 | Share of raw positions the filter keeps; sizes the plan (measure with `--measure-filter`) |
+| `FILTER_KEEP_FRAC` | 0.558 | Share of raw positions the filter keeps; sizes the plan (measure with `--measure-filter`) |
 | `DATA_THREADS` | 4 | Parallel data loading threads |
 
 ## Position filter
 
-[`src/filter.rs`](src/filter.rs) applies bullet's standard binpack filter (ply ≥ 16, not in check, |score| ≤ 10000, quiet non-special move), then drops 15% of positions at random and rebalances piece counts toward a bell curve centred on 16 pieces (ported from bullet's `examples/advanced/filter.rs`). Rebalancing gives each of the 8 material output buckets a fair share of data.
+[`src/filter.rs`](src/filter.rs) applies bullet's standard binpack filter: ply ≥ 16, not in check, |score| ≤ 10000, and a quiet non-special move. It also has optional piece-count rebalancing and random skipping (ported from bullet's `examples/advanced/filter.rs`), both **off**. Measured on this corpus, they discarded about 61% of the positions that pass the base filter, without improving the balance across output buckets.
 
 To measure how much a binpack keeps (no GPU needed, a `--no-default-features` build works):
 

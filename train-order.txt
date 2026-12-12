@@ -1,5 +1,5 @@
-test80-2022-10-oct-16tb7p.v6-dd.relabel-BT4-tf13tune.part_0.binpack
-leela96-filt-v2.min.split_1.relabel-BT4-tf13tune.binpack
+x test80-2022-10-oct-16tb7p.v6-dd.relabel-BT4-tf13tune.part_0.binpack
+x leela96-filt-v2.min.split_1.relabel-BT4-tf13tune.binpack
 test80-2022-09-sep-16tb7p.v6-dd.min.relabel-BT4-tf13tune.binpack
 test60-2021-11-nov-12tb7p.min-v2.relabel-BT4-tf13tune.binpack
 test80-2023-03-mar-2tb7p.v6-sk16.min.relabel-BT4-tf13tune.binpack

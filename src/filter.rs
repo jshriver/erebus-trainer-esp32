@@ -2,9 +2,8 @@
 //! random skipping, ported from bullet's `examples/advanced/filter.rs` (viriformat) to
 //! sfbinpack entries.
 //!
-//! Rebalancing matters for this net because each of the 8 material-count output buckets
-//! only trains on positions with its piece count: without it, the rarer piece counts
-//! (very full and very empty boards) get far less data.
+//! Both extras are off by default (see their constants): measured on this corpus they
+//! discarded ~61% of base-filtered positions without improving output-bucket balance.
 
 use std::{
     cell::{Cell, RefCell},
@@ -23,11 +22,15 @@ pub const MIN_PLY: u16 = 16;
 pub const MAX_SCORE: u16 = 10_000;
 
 /// Reshape the piece-count distribution towards `DESIRED_DISTRIBUTION`.
-pub const PIECE_COUNT_REBALANCE: bool = true;
+/// Off: on the relabelled Leela corpus the per-output-bucket shares are already
+/// 8-15% after the base filter, and rebalancing (whose 0.5 factor discards at least
+/// half of everything) took data away from the rarest buckets (2-5 and 30-32 pieces).
+pub const PIECE_COUNT_REBALANCE: bool = false;
 
 /// Drop this fraction of the remaining positions at random, to decorrelate positions
-/// from the same game.  0.0 turns it off.
-pub const RANDOM_SKIP_PROB: f64 = 0.15;
+/// from the same game.  0.0 turns it off.  Off: the 4 GiB shuffle buffer (~67M
+/// positions) already mixes games well.
+pub const RANDOM_SKIP_PROB: f64 = 0.0;
 
 /// Target share of positions per piece count (index = pieces on board, 0..=32).
 /// Same curve as bullet's advanced example: a bell centred on 16 pieces.

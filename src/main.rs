@@ -77,7 +77,12 @@ const L0_CLIP: f32 = 0.99;
 const NET_ID: &str = "erebus-esp32";
 const OUT_DIR: &str = "checkpoints";
 
-const TOTAL_PASSES: f64 = 1.0;
+/// Fraction of the (filtered) corpus to train on.  0.3841 × 0.558 keep × 218.8B raw
+/// = ~47B positions = 469 superbatches, the size this net is expected to saturate at.
+/// Each session still reads its whole file.  469 (not 470) makes the plan end exactly
+/// at the end of file 18 of train-order.txt: files 1-2 ran under the old 0.215-keep
+/// filter (SB 1..=16), files 3-18 under this one (SB 17..=469).
+const TOTAL_PASSES: f64 = 0.3841;
 const PASS_FRACTION_PER_FILE: f64 = 1.0;
 
 /// Known raw position counts keyed by binpack basename.
@@ -129,9 +134,9 @@ const POSITION_COUNTS: &[(&str, u64)] = &[
 /// Fraction of raw positions that survive `filter::filter` (base filter + piece-count
 /// rebalancing + random skip).  Sizes the plan: global_end counts *kept* positions.
 /// Measure with `erebus-trainer-esp32 --measure-filter <file.binpack>`.
-/// 0.215 measured on 8.6M positions of a test80 (2024-04) binpack: base filter 55.8%,
-/// then 15% random skip and piece-count rebalancing.  Re-measure if filter.rs changes.
-const FILTER_KEEP_FRAC: f64 = 0.215;
+/// 0.558 measured on 8.6M positions of a test80 (2024-04) binpack with the base filter
+/// only (rebalancing and random skip off).  Re-measure if filter.rs changes.
+const FILTER_KEEP_FRAC: f64 = 0.558;
 const MAX_SUPERBATCH: usize = 5000;
 
 const BATCH_SIZE: usize = 16_384;
