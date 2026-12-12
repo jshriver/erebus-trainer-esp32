@@ -77,12 +77,11 @@ const L0_CLIP: f32 = 0.99;
 const NET_ID: &str = "erebus-esp32";
 const OUT_DIR: &str = "checkpoints";
 
-/// Fraction of the (filtered) corpus to train on.  0.3841 × 0.558 keep × 218.8B raw
-/// = ~47B positions = 469 superbatches, the size this net is expected to saturate at.
-/// Each session still reads its whole file.  469 (not 470) makes the plan end exactly
-/// at the end of file 18 of train-order.txt: files 1-2 ran under the old 0.215-keep
-/// filter (SB 1..=16), files 3-18 under this one (SB 17..=469).
-const TOTAL_PASSES: f64 = 0.3841;
+/// Fraction of the (filtered) corpus to train on: all 41 files of train-order.txt,
+/// every position once.  Files 1-2 ran under the old 0.215-keep filter (SB 1..=16),
+/// files 3-41 under the base filter (SB 17..=1195).  0.97864 makes global_end exactly
+/// 1195, the end of file 41, so no session is left with a stub.
+const TOTAL_PASSES: f64 = 0.97864;
 const PASS_FRACTION_PER_FILE: f64 = 1.0;
 
 /// Known raw position counts keyed by binpack basename.

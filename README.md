@@ -83,7 +83,7 @@ All hyper-parameters are compile-time constants in the `CONFIG` block at the top
 | `OUTPUT_BUCKETS` | 8 | Material-count output buckets |
 | `QA` | 255 | Feature transformer quantisation scale (saved as i16) |
 | `QB` | 64 | Dense layer quantisation scale (saved as i8) |
-| `TOTAL_PASSES` | 0.3841 | Fraction of the filtered corpus to train on (469 superbatches = the first 18 files of `train-order.txt`) |
+| `TOTAL_PASSES` | 0.97864 | Fraction of the filtered corpus to train on (1195 superbatches = all 41 files of `train-order.txt`, each position once) |
 | `BATCH_SIZE` | 16,384 | Positions per batch |
 | `BATCHES_PER_SUPERBATCH` | 6,104 | Batches per superbatch (~100M positions) |
 | `SAVE_RATE` | 2 | Checkpoint every N superbatches (and always at the end of a session) |
